@@ -1,0 +1,104 @@
+#include <stdio.h>
+
+int main()
+{
+    /* Arrays store details of a maximum of 50 donors */
+    char donorName[50][30];
+    char bloodGroup[50][5];
+    char phone[50][15];
+
+    int count = 0;
+    int choice, i, searchNo, found;
+
+    /* Display the menu repeatedly until Exit is selected */
+    while (1)
+    {
+        printf("\n--- BLOOD DONOR REGISTRY ---\n");
+        printf("1. Add donor\n");
+        printf("2. View all donors\n");
+        printf("3. Search donor by S.No.\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (count < 50)
+                {
+                    printf("Enter donor name: ");
+                    scanf(" %29[^\n]", donorName[count]);
+
+                    printf("Enter blood group (example: O+): ");
+                    scanf("%4s", bloodGroup[count]);
+
+                    printf("Enter phone number: ");
+                    scanf("%14s", phone[count]);
+
+                    count = count + 1;
+
+                    printf("Donor added successfully!\n");
+                }
+                else
+                {
+                    printf("Registry is full!\n");
+                }
+                break;
+
+            case 2:
+                if (count == 0)
+                {
+                    printf("No donor records available.\n");
+                }
+                else
+                {
+                    printf("\nS.No. Name Blood Group Phone\n");
+
+                    for (i = 0; i < count; i++)
+                    {
+                        printf("%-6d %-20s %-12s %s\n",
+                               i + 1,
+                               donorName[i],
+                               bloodGroup[i],
+                               phone[i]);
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter donor S.No. to search: ");
+                scanf("%d", &searchNo);
+
+                found = 0;
+
+                for (i = 0; i < count; i++)
+                {
+                    if (i + 1 == searchNo)
+                    {
+                        printf("\nDonor found:\n");
+                        printf("S.No.: %d\n", i + 1);
+                        printf("Name: %s\n", donorName[i]);
+                        printf("Blood group: %s\n", bloodGroup[i]);
+                        printf("Phone: %s\n", phone[i]);
+
+                        found = 1;
+                        break;
+                    }
+                }
+
+                if (found == 0)
+                {
+                    printf("No donor found with that S.No.\n");
+                }
+                break;
+
+            case 4:
+                printf("Thank you. Exiting program.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice. Try again.\n");
+        }
+    }
+}
